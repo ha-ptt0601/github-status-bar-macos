@@ -149,6 +149,7 @@ enum MenuBuilder {
         let item = NSMenuItem(title: entry.text, action: nil, keyEquivalent: "")
         item.attributedTitle = attributedText(entry)
         item.image = image(entry, height: 16)
+        alwaysShowImage(item)
         item.toolTip = entry.params["tooltip"]
         item.state = entry.params["checked"] == "true" ? .on : .off
         item.isEnabled = entry.params["disabled"] != "true"
@@ -160,6 +161,13 @@ enum MenuBuilder {
             item.action = action
         }
         return item
+    }
+
+    /// macOS 27 hides SF Symbols in menus by default, and with them the PRs' coloured status.
+    /// Set by name, because the release is built with an older SDK that lacks `preferredImageVisibility`.
+    static func alwaysShowImage(_ item: NSMenuItem) {
+        guard item.responds(to: NSSelectorFromString("setPreferredImageVisibility:")) else { return }
+        item.setValue(1, forKey: "preferredImageVisibility")  // NSMenuItem.ImageVisibility.visible
     }
 
     static func attributedText(_ entry: MenuEntry) -> NSAttributedString {
