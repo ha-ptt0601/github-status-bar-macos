@@ -3,6 +3,7 @@ import os
 import subprocess
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 from chip import fetch, model, swiftbar
@@ -526,7 +527,8 @@ class BuildMenuTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.old = os.environ.get("CHIP_CACHE_DIR")
         os.environ["CHIP_CACHE_DIR"] = self.tmp.name
-        self.nodes = [make_node(id="a", number=1)]
+        # build_menu ages PRs by the real clock: a fixed date would turn stale and drop out of the count
+        self.nodes = [make_node(id="a", number=1, createdAt=datetime.now(timezone.utc).isoformat())]
         self.calls = []
 
     def tearDown(self):
