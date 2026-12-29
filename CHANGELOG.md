@@ -2,6 +2,12 @@
 
 Each section is a release's notes on GitHub: `scripts/release.sh X.Y.Z` publishes the `## vX.Y.Z` section, followed by the install steps.
 
+## v0.1.18
+
+### Fixed
+- **Icons and coloured statuses are back in the menu on macOS 27.** macOS 27 hides symbol icons in menus by default, so with the "Symbols" status style the PRs and reviews lost their yellow, red and blue marks. GitHubBar now asks macOS to always show them.
+- **A resolved review no longer counts in the menu bar.** A review that was resolved while its session still waited for input was hidden from the menu but still showed as `🟡1` (or the yellow dot) on the icon.
+
 ## v0.1.17
 
 ### Changed
