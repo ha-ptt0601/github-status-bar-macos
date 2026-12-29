@@ -223,6 +223,17 @@ class RunOnRowTest(unittest.TestCase):
         self.assertNotIn("animate", done)
         self.assertNotIn("attention", done)
 
+    def test_resolved_review_does_not_count_in_the_title(self):
+        # A resolved review whose session is still blocked is hidden from the menu, so it must not badge the icon.
+        records = {self.KEY: {"id": "ab", "label": "api#2001", "skill": "Full review", "url": "u", "started_at": 0,
+                              "resolved_at": 1, "resolved_by": "approved"}}
+        views = {self.KEY: {"kind": "needs_you", "text": "needs you"}}
+        title = render([row(1)], records, views, style="dots", cfg_extra={"menu_bar_badges": True})[0]
+        self.assertNotIn("🟡", title)
+        self.assertNotIn("reviews:", title)
+        title = render([row(1)], records, views, style="dots")[0]
+        self.assertNotIn("attention", title)
+
     def test_menu_bar_options(self):
         badges = self.lines("running", "running 3m", menu_bar_badges=True)[0]
         self.assertTrue(badges.startswith("2 🔵1 | templateImage="))

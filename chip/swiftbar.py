@@ -571,7 +571,8 @@ def render(inbox_all: Optional[dict], records: Dict[str, dict], views: Dict[str,
     # "To do" counts: PRs waiting on the user (model.needs_review / model.MINE_ACTION); tabs show "to do / all".
     count = sum(1 for r in review_open if model.needs_review(r))
     mine_todo = sum(1 for r in mine_shown if r["mine_status"] in model.MINE_ACTION)
-    active = [v["kind"] for v in views.values()]
+    # Resolved reviews are hidden from the menu, so they don't badge the icon either (even if still blocked).
+    active = [v["kind"] for key, v in views.items() if not records.get(key, {}).get("resolved_at")]
     todo = ([str(count)] if count else []) + ([f"⚠{mine_todo}"] if mine_todo else [])
     running = [f"{dot}{active.count(kind)}" for kind, dot in (("running", "🔵"), ("needs_you", "🟡")) if kind in active]
     reviews = [f"{active.count('running')} running"] * ("running" in active) + \
